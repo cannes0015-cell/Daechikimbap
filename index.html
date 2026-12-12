@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>대치김밥</title>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --surface: #ffffff;
+      --surface-warm: #f3ece0;
+      --ink: #241f19;
+      --ink-muted: #665d52;
+      --green: #2e8b57;
+      --green-soft: #eef7f1;
+      --pink: #fceef2;
+      --pink-ink: #4a2e35;
+      --pink-muted: #8a646e;
+      --pink-border: #f3dce3;
+      --pink-accent: #e593a9;
+      --pink-soft: #fdf5f7;
+      --amber: #b87433;
+      --amber-soft: #f7ead9;
+      --border: #e5dccd;
+      --shadow: 0 10px 28px rgba(36, 31, 25, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171411;
+        --surface: #221d18;
+        --surface-warm: #2b241d;
+        --ink: #f4efe6;
+        --ink-muted: #b8afa3;
+        --green: #68c48c;
+        --green-soft: #1b2c22;
+        --pink: #332026;
+        --pink-ink: #fceef2;
+        --pink-muted: #d4b0ba;
+        --pink-border: #4d3039;
+        --pink-accent: #e593a9;
+        --pink-soft: #291a1e;
+        --amber: #e29d58;
+        --amber-soft: #352719;
+        --border: #383026;
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--pink) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--pink-border);
+      color: var(--pink-ink);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--pink-ink);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--pink-accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 19px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--pink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--pink-ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--pink-ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 24px 0 20px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 740px) {
+      .hero-card {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: stretch;
+      }
+    }
+
+    .hero-copy {
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 740px) {
+      .hero-copy {
+        padding: 38px 36px;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background: var(--pink-soft);
+      color: var(--pink-muted);
+      border: 1px solid var(--pink-border);
+      font-family: "Jua", "Hahmlet", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: clamp(28px, 5vw, 38px);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--amber);
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: var(--pink-ink);
+      border-color: var(--pink-border);
+    }
+
+    .btn-secondary {
+      background: var(--surface-warm);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 250px;
+      background: var(--surface-warm);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(24, 20, 16, 0.78);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    /* Section */
+    section {
+      padding: 20px 0;
+    }
+
+    .section-head {
+      margin-bottom: 14px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Story Cards */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .story-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .story-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .story-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .story-card p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Menu Tabs & Board */
+    .menu-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .menu-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--pink);
+      border-color: var(--pink-border);
+      color: var(--pink-ink);
+    }
+
+    .tab-btn[data-cat="oat"].active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .menu-board {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 22px;
+    }
+
+    .menu-cat-block.hidden {
+      display: none;
+    }
+
+    .menu-cat-block[data-cat="oat"] {
+      border: 2px solid var(--green);
+      border-radius: 16px;
+      padding: 16px 14px;
+      background: var(--green-soft);
+    }
+
+    .menu-cat-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .menu-cat-head h3 {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 19px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-cat-block[data-cat="oat"] .menu-cat-head {
+      border-bottom-color: color-mix(in srgb, var(--green) 30%, transparent);
+    }
+
+    .menu-cat-block[data-cat="oat"] .menu-cat-head h3 {
+      color: var(--green);
+    }
+
+    .menu-cat-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    @media (min-width: 680px) {
+      .menu-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 26px;
+      }
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 2px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .menu-item-name {
+      font-weight: 600;
+      font-size: 14.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-new {
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--amber-soft);
+      color: var(--amber);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .menu-item-desc {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .menu-item-price {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    /* Catering */
+    .catering-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 720px) {
+      .catering-box {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .catering-info {
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .catering-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 4px 0 8px;
+    }
+
+    .catering-list li {
+      font-size: 14px;
+      color: var(--ink-muted);
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .catering-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .catering-poster {
+      background: var(--surface-warm);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .catering-poster img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: block;
+    }
+
+    /* Info / Location */
+    .info-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .info-card {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+      }
+    }
+
+    .info-rows {
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .info-label {
+      min-width: 64px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .info-val {
+      color: var(--ink-muted);
+    }
+
+    .info-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 18px 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">대</div>
+        <div class="brand-text">
+          <strong>대치김밥</strong>
+          <span>한티역 · 깨끗하고 속이 편한 건강김밥</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="바로가기">
+        <a href="#story">소개</a>
+        <a href="#menu">메뉴</a>
+        <a href="#catering">단체주문</a>
+        <a href="#visit">오시는 길</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="pill">🌿 한티역 인근 · 정성으로 마는 한 줄</span>
+          <h1>깨끗하고 속이 편한<br /><em>대치김밥</em>입니다</h1>
+          <p>
+            바쁜 아침과 점심, 야근하는 저녁에도 부담 없이 드실 수 있도록
+            좋은 곡물과 직접 조리한 재료로 따뜻하게 말아 드립니다.
+          </p>
+          <div class="cta-row">
+            <a href="tel:02-535-4277" class="btn btn-primary">📞 전화 주문 · 02-535-4277</a>
+            <a href="#menu" class="btn btn-secondary">전체 메뉴 보기</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="oat-gimbap.png" alt="대치김밥 시그니처 저당귀리건강김밥" />
+          <div class="hero-badge">
+            <strong>저당 귀리 건강 김밥</strong>
+            4가지 곡물밥 · 수제 궁채 장아찌
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="section-head">
+        <div class="section-kicker">OUR PROMISE</div>
+        <h2 class="section-title">왜 대치김밥은 속이 편할까요?</h2>
+      </div>
+      <div class="story-grid">
+        <article class="story-card">
+          <div class="story-icon">🌾</div>
+          <h3>4가지 건강한 곡물밥</h3>
+          <p>귀리, 렌틸콩, 흑미, 찰보리를 조화롭게 지어 식단·다이어트·혈당 관리에도 좋습니다.</p>
+        </article>
+        <article class="story-card">
+          <div class="story-icon">🥬</div>
+          <h3>단무지 대신 수제 궁채 장아찌</h3>
+          <p>저당 귀리 김밥에는 단무지 대신 매장에서 직접 담근 아삭한 궁채 장아찌가 들어갑니다.</p>
+        </article>
+        <article class="story-card">
+          <div class="story-icon">🍳</div>
+          <h3>모든 재료 매장 직접 조리</h3>
+          <p>우엉, 지단, 당근, 깻잎, 로메인 상추까지 모든 속재료를 매장에서 직접 정성껏 조리합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-head">
+        <div class="section-kicker">MENU</div>
+        <h2 class="section-title">대치김밥 전체 메뉴판 <span style="font-size:13px;font-weight:500;color:var(--ink-muted);">(단위: 천원)</span></h2>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="메뉴 분류">
+        <button class="tab-btn active" data-cat="all" role="tab" aria-selected="true">전체 보기</button>
+        <button class="tab-btn" data-cat="oat" role="tab" aria-selected="false">저당 귀리 김밥</button>
+        <button class="tab-btn" data-cat="gimbap" role="tab" aria-selected="false">김밥</button>
+        <button class="tab-btn" data-cat="meal" role="tab" aria-selected="false">식사류</button>
+        <button class="tab-btn" data-cat="noodle" role="tab" aria-selected="false">면류</button>
+        <button class="tab-btn" data-cat="setside" role="tab" aria-selected="false">세트 · 사이드</button>
+      </div>
+
+      <div class="menu-board">
+        <!-- 저당 귀리 건강 김밥 -->
+        <div class="menu-cat-block" data-cat="oat">
+          <div class="menu-cat-head">
+            <h3>🌿 저당 귀리 건강 김밥</h3>
+            <p class="menu-cat-note">귀리 + 렌틸콩 + 흑미 + 찰보리 · 단무지 대신 직접 담근 궁채 장아찌 사용 (식단·다이어트·혈당 관리 추천)</p>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 우엉 김밥</span><span class="menu-item-price">7.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 유부 김밥</span><span class="menu-item-price">8.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 비건 김밥</span><span class="menu-item-price">8.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 소고기 김밥</span><span class="menu-item-price">10.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 매콤제육 김밥</span><span class="menu-item-price">8.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 참치 김밥</span><span class="menu-item-price">8.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 스팸 김밥</span><span class="menu-item-price">8.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 돈까스 김밥</span><span class="menu-item-price">8.5</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 새우튀김 김밥</span><span class="menu-item-price">8.5</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 롱소세지 김밥</span><span class="menu-item-price">8.5</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 멸치 견과 김밥</span><span class="menu-item-price">8.5</span></div>
+          </div>
+        </div>
+
+        <!-- 일반 김밥 -->
+        <div class="menu-cat-block" data-cat="gimbap">
+          <div class="menu-cat-head">
+            <h3>🍙 김밥</h3>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item"><span class="menu-item-name">대치우엉김밥</span><span class="menu-item-price">5.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">치즈김밥</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">스팸김밥</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">스팸치즈김밥</span><span class="menu-item-price">7.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">돈까스김밥</span><span class="menu-item-price">7.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">참치김밥</span><span class="menu-item-price">6.5</span></div>
+            <div class="menu-item"><span class="menu-item-name">매콤제육김밥</span><span class="menu-item-price">7.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">멸치견과김밥</span><span class="menu-item-price">7.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">새우튀김김밥</span><span class="menu-item-price">7.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">유부김밥</span><span class="menu-item-price">6.5</span></div>
+            <div class="menu-item"><span class="menu-item-name">소고기김밥</span><span class="menu-item-price">8.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">롱소세지 김밥</span><span class="menu-item-price">6.5</span></div>
+            <div class="menu-item"><span class="menu-item-name">비건유부김밥</span><span class="menu-item-price">6.5</span></div>
+            <div class="menu-item"><span class="menu-item-name">참땡김밥</span><span class="menu-item-price">7.5</span></div>
+          </div>
+        </div>
+
+        <!-- 식사류 -->
+        <div class="menu-cat-block" data-cat="meal">
+          <div class="menu-cat-head">
+            <h3>🍚 식사류</h3>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item"><span class="menu-item-name">스팸 김치 볶음밥</span><span class="menu-item-price">10.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">소고기 볶음밥</span><span class="menu-item-price">12.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">소고기 김치볶음밥 <span class="badge-new">NEW</span></span><span class="menu-item-price">13.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">대패삼겹 김치볶음밥 <span class="badge-new">NEW</span></span><span class="menu-item-price">13.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">치킨 마요 덮밥</span><span class="menu-item-price">12.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">제육덮밥</span><span class="menu-item-price">12.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 제육덮밥 <span class="badge-new">귀리밥</span></span><span class="menu-item-price">14.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">떡만두국</span><span class="menu-item-price">9.0</span></div>
+          </div>
+        </div>
+
+        <!-- 면류 -->
+        <div class="menu-cat-block" data-cat="noodle">
+          <div class="menu-cat-head">
+            <h3>🍜 면류</h3>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item"><span class="menu-item-name">라면</span><span class="menu-item-price">5.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">진라면 순한맛</span><span class="menu-item-price">5.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">떡라면</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">만두라면</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">치즈라면</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">김치라면</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">짜장라면</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">너구리</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">오징어 짬뽕라면</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">틈새라면 <span class="badge-new">NEW</span></span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">팔도비빔면</span><span class="menu-item-price">6.5</span></div>
+            <div class="menu-item">
+              <div><span class="menu-item-name">짜계치</span><span class="menu-item-desc">짜장라면 + 계란후라이 + 치즈</span></div>
+              <span class="menu-item-price">8.0</span>
+            </div>
+            <div class="menu-item">
+              <div><span class="menu-item-name">까계치</span><span class="menu-item-desc">까르보 불닭 + 계란후라이 + 치즈</span></div>
+              <span class="menu-item-price">8.0</span>
+            </div>
+            <div class="menu-item">
+              <div><span class="menu-item-name">불계치</span><span class="menu-item-desc">불닭볶음면 + 계란후라이 + 치즈</span></div>
+              <span class="menu-item-price">8.0</span>
+            </div>
+            <div class="menu-item"><span class="menu-item-name">어묵탕</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">유부우동</span><span class="menu-item-price">9.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">얼큰김치우동</span><span class="menu-item-price">9.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">쫄면</span><span class="menu-item-price">10.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">쫄면 + 납작만두</span><span class="menu-item-price">13.0</span></div>
+          </div>
+        </div>
+
+        <!-- 세트 & 사이드 -->
+        <div class="menu-cat-block" data-cat="setside">
+          <div class="menu-cat-head">
+            <h3>🍱 세트 메뉴</h3>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item">
+              <div><span class="menu-item-name">대치세트 (1인용)</span><span class="menu-item-desc">대치우엉김밥 + 라면</span></div>
+              <span class="menu-item-price">10.0</span>
+            </div>
+            <div class="menu-item">
+              <div><span class="menu-item-name">스팸세트 (1인용)</span><span class="menu-item-desc">라면 + 공기밥 + 스팸구이 3조각 + 계란후라이</span></div>
+              <span class="menu-item-price">11.0</span>
+            </div>
+          </div>
+
+          <div class="menu-cat-head" style="margin-top: 20px;">
+            <h3>🍢 사이드 &amp; 음료</h3>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item"><span class="menu-item-name">떡볶이</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">라볶이</span><span class="menu-item-price">7.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">쫄볶이</span><span class="menu-item-price">8.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">짜장 떡볶이</span><span class="menu-item-price">7.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">짜장 라볶이</span><span class="menu-item-price">8.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">소고기 궁중 떡볶이</span><span class="menu-item-price">9.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">물만두</span><span class="menu-item-price">6.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">치킨윙봉 2개</span><span class="menu-item-price">3.5</span></div>
+            <div class="menu-item"><span class="menu-item-name">납작만두 (2개)</span><span class="menu-item-price">3.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">닭가슴살 소세지 1개</span><span class="menu-item-price">3.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">스팸구이 2조각</span><span class="menu-item-price">3.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">롱 후랭크 소세지</span><span class="menu-item-price">2.5</span></div>
+            <div class="menu-item"><span class="menu-item-name">한입 김말이 (2조각)</span><span class="menu-item-price">1.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">계란후라이</span><span class="menu-item-price">1.5</span></div>
+            <div class="menu-item"><span class="menu-item-name">공기밥</span><span class="menu-item-price">1.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">저당 귀리 공기밥</span><span class="menu-item-price">3.0</span></div>
+            <div class="menu-item"><span class="menu-item-name">생수</span><span class="menu-item-price">1.0</span></div>
+            <div class="menu-item">
+              <div><span class="menu-item-name">음료</span><span class="menu-item-desc">사이다 · 제로펩시 · 칠성사이다 · 닥터페퍼 제로 · 코카콜라 제로</span></div>
+              <span class="menu-item-price">2.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catering">
+      <div class="section-head">
+        <div class="section-kicker">GROUP ORDER</div>
+        <h2 class="section-title">학원 · 병원 · 기업 단체주문</h2>
+      </div>
+      <div class="catering-box">
+        <div class="catering-info">
+          <p>
+            특강·모의고사 간식, 병원 원내 식사, 회사 회의·야근 도시락까지
+            인원과 예산에 맞춰 친절하게 상담해 드립니다.
+          </p>
+          <ul class="catering-list">
+            <li>원하시는 시간 맞춰 따뜻하게 직접 배달해 드립니다</li>
+            <li>드시기 편하게 깔끔한 개별 포장 가능</li>
+            <li>학생·선생님·직장인 모두 속 편하게 즐길 수 있는 건강 구성</li>
+          </ul>
+          <div class="cta-row">
+            <a href="tel:02-535-4277" class="btn btn-primary">📞 단체주문 문의 · 02-535-4277</a>
+          </div>
+        </div>
+        <div class="catering-poster">
+          <img src="promo.png" alt="대치김밥 단체주문 안내 포스터" />
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="section-head">
+        <div class="section-kicker">LOCATION</div>
+        <h2 class="section-title">오시는 길 &amp; 문의</h2>
+      </div>
+      <div class="info-card">
+        <div class="info-rows">
+          <div class="info-row">
+            <span class="info-label">매장명</span>
+            <span class="info-val">대치김밥</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">주소</span>
+            <span class="info-val">서울특별시 강남구 선릉로 328, 1층 (한티역 인근)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">전화번호</span>
+            <span class="info-val">02-535-4277</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">영업시간</span>
+            <span class="info-val">평일·토요일 07:00 – 20:00<br />일요일·공휴일 08:00 – 18:00</span>
+          </div>
+        </div>
+        <div class="info-actions">
+          <a href="tel:02-535-4277" class="btn btn-primary">📞 바로 전화하기</a>
+          <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%84%A0%EB%A6%89%EB%A1%9C%20328" target="_blank" rel="noopener" class="btn btn-secondary">🗺️ 네이버 지도로 위치 보기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    대치김밥 · 서울 강남구 선릉로 328, 1층 · 02-535-4277
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const blocks = document.querySelectorAll('.menu-cat-block');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        blocks.forEach((block) => {
+          if (cat === 'all' || block.dataset.cat === cat) {
+            block.classList.remove('hidden');
+          } else {
+            block.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
